@@ -356,12 +356,10 @@
       return `${baseGoal}(${sign}${juice})`;
     }
 
-    // Total (Over/Under) ကို မြန်မာကြေး Goal(Juice) ပုံစံအတိုင်း တွက်ချက်မှု
     function formatMyanmarTotalOdds(totalLine, favTotalOdds) {
       let baseGoal = Math.floor(totalLine);
       const frac = Number((totalLine - baseGoal).toFixed(2));
 
-      // Decimal odds around 1.96 - 1.97 corresponds to ~0 base juice
       let juice = Math.round((favTotalOdds - 1.96) * 100);
 
       if (frac === 0.25) {
@@ -385,13 +383,6 @@
 
       const sign = juice >= 0 ? '+' : '';
       return `${baseGoal}(${sign}${juice})`;
-    }
-
-      if (juice > 99) juice = 99;
-      if (juice < -99) juice = -99;
-
-      const sign = juice >= 0 ? '+' : '';
-      return `${displayLine}(${sign}${juice})`;
     }
 
     function calculate() {
