@@ -356,18 +356,26 @@
       return `${baseGoal}(${sign}${juice})`;
     }
 
-    // Total (Over/Under) ကို iBet789 စတိုင်နဲ့ ပိုနီးစပ်အောင် တွက်ချက်မှု
+    // iBet789 ဂိုးပေါင်းကြေး (Total / O-U) ကို 3(+70) ပုံစံနှင့် ပိုကိုက်ညီအောင် တွက်ချက်မှု
     function formatMyanmarTotalOdds(totalLine, favTotalOdds) {
-      let baseGoal = Math.floor(totalLine);
-      const frac = Number((totalLine - baseGoal).toFixed(2));
+      let baseGoal = Math.ceil(totalLine);
+      const frac = Number((totalLine - Math.floor(totalLine)).toFixed(2));
 
-      // Adjust juice around ~1.95 - 1.98 parity without double-subtracting half-goal offsets
-      let juice = Math.round((favTotalOdds - 1.96) * 100);
+      // Calibrated so 2.5 line around ~1.84 decimal odds aligns near +70 juice on goal line 3
+      let juice = Math.round(70 + (favTotalOdds - 1.836) * 180);
 
       if (frac === 0.25) {
-        juice -= 15;
+        juice -= 25;
       } else if (frac === 0.75) {
-        juice += 15;
+        juice += 25;
+      }
+
+      if (juice > 99) {
+        baseGoal += 1;
+        juice -= 200;
+      } else if (juice < -99) {
+        baseGoal = Math.max(0, baseGoal - 1);
+        juice += 200;
       }
 
       if (juice > 99) juice = 99;
