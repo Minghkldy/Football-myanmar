@@ -356,28 +356,36 @@
       return `${baseGoal}(${sign}${juice})`;
     }
 
-    // Total (Over/Under) ကို iBet789 စတိုင် ဂိုးပေါင်းလိုင်းနဲ့ ကြောတန်ဖိုး ပိုနီးစပ်အောင် တွက်ချက်မှု
+    // Total (Over/Under) ကို မြန်မာကြေး Goal(Juice) ပုံစံအတိုင်း တွက်ချက်မှု
     function formatMyanmarTotalOdds(totalLine, favTotalOdds) {
-      const floorLine = Math.floor(totalLine);
-      const frac = Number((totalLine - floorLine).toFixed(2));
+      let baseGoal = Math.floor(totalLine);
+      const frac = Number((totalLine - baseGoal).toFixed(2));
 
-      // Decimal odds around 1.95 - 1.97 corresponds to ~0 juice on the selected line
+      // Decimal odds around 1.96 - 1.97 corresponds to ~0 base juice
       let juice = Math.round((favTotalOdds - 1.96) * 100);
-      let displayLine = totalLine;
 
-      if (frac === 0.5) {
-        // 2.5 line in 1xBet maps to 2.5 or 2.5-3 depending on juice strength
-        if (juice < -25) {
-          displayLine = `${floorLine}.5-${floorLine + 1}`;
-          juice = Math.max(-99, juice + 25);
-        } else {
-          displayLine = `${floorLine}.5`;
-        }
-      } else if (frac === 0.25) {
-        displayLine = `${floorLine}-${floorLine}.5`;
+      if (frac === 0.25) {
+        juice -= 25;
+      } else if (frac === 0.5) {
+        juice -= 50;
       } else if (frac === 0.75) {
-        displayLine = `${floorLine}.5-${floorLine + 1}`;
+        juice -= 75;
       }
+
+      if (juice > 100) {
+        baseGoal += 1;
+        juice -= 200;
+      } else if (juice < -100) {
+        baseGoal = Math.max(0, baseGoal - 1);
+        juice += 200;
+      }
+
+      if (juice > 99) juice = 99;
+      if (juice < -99) juice = -99;
+
+      const sign = juice >= 0 ? '+' : '';
+      return `${baseGoal}(${sign}${juice})`;
+    }
 
       if (juice > 99) juice = 99;
       if (juice < -99) juice = -99;
