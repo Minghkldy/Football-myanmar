@@ -18,23 +18,24 @@
     }
 
     .dropzone {
-      border: 2px dashed #38bdf8;
+      border: 2px dashed #10b981;
       background: #0f172a;
       border-radius: 12px;
-      padding: 18px;
+      padding: 16px;
       text-align: center;
       cursor: pointer;
       transition: 0.2s;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .dropzone:hover, .dropzone.dragover { background: #172554; border-color: #7dd3fc; }
+    .dropzone.ou-dz { border-color: #38bdf8; }
+    .dropzone:hover, .dropzone.dragover { background: #172554; }
     .dropzone input { display: none; }
-    .dz-title { font-size: 15px; font-weight: bold; color: #e0f2fe; margin-bottom: 4px; }
+    .dz-title { font-size: 14px; font-weight: bold; color: #e0f2fe; margin-bottom: 4px; }
     .dz-hint { font-size: 12px; color: #94a3b8; }
 
-    .preview-wrap { display: none; margin-bottom: 16px; text-align: center; background: #0f172a; padding: 12px; border-radius: 10px; border: 1px solid #1e293b; }
-    .preview-wrap img { max-width: 100%; max-height: 220px; border-radius: 8px; }
-    .status-text { margin-top: 8px; font-size: 13px; color: #facc15; }
+    .preview-wrap { display: none; margin-bottom: 14px; text-align: center; background: #0f172a; padding: 10px; border-radius: 10px; border: 1px solid #1e293b; }
+    .preview-wrap img { max-width: 100%; max-height: 180px; border-radius: 8px; }
+    .status-text { margin-top: 6px; font-size: 13px; color: #facc15; }
 
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
     .full { grid-column: span 2; }
@@ -75,20 +76,20 @@
 <body>
   <div class="container">
     <h1>1xBet → iBet789 ဘော်ဒီကြေးနှင့် ဂိုးပေါင်းကြေး တွက်စက်</h1>
-    <div class="sub">ဘော်ဒီကြေး (Handicap) ရော ဂိုးပေါင်းကြေး (Total / O-U) ကိုပါ တစ်နေရာတည်း တွက်ချက်ပေးပါမယ်</div>
+    <div class="sub">ဘော်ဒီကြေး (Handicap) ပုံနဲ့ ဂိုးပေါင်းကြေး (Total) ပုံကို သီးသန့်စီ ထည့်သွင်းတွက်ချက်နိုင်ပါတယ်</div>
 
-    <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
-      <input type="file" id="fileInput" accept="image/*" />
-      <div class="dz-title">📸 1xBet ပွဲကြေးပုံ ထည့်ရန် (နှိပ်ပါ / ဆွဲထည့်ပါ / Ctrl+V Paste လုပ်ပါ)</div>
-      <div class="dz-hint">Handicap သို့မဟုတ် Total ကြေးပုံ ထည့်နိုင်ပါသည် (အောက်က ဂဏန်းအကွက်များတွင်လည်း ကိုယ်တိုင်ရိုက်တွက်နိုင်ပါသည်)</div>
+    <!-- ၁။ ဘော်ဒီကြေး အပိုင်း -->
+    <div class="section-title">၁။ ဘော်ဒီကြေး (Handicap) ပုံထည့်ရန်နှင့် အချက်အလက်</div>
+    <div class="dropzone" id="hdpDropzone" onclick="document.getElementById('hdpFileInput').click()">
+      <input type="file" id="hdpFileInput" accept="image/*" />
+      <div class="dz-title">📸 ဘော်ဒီကြေး (Handicap) ပုံထည့်ရန် (နှိပ်ပါ / ဆွဲထည့်ပါ)</div>
+      <div class="dz-hint">1xBet Handicap ဇယားပုံ ထည့်ပါ</div>
+    </div>
+    <div class="preview-wrap" id="hdpPreviewWrap">
+      <img id="hdpPreviewImg" alt="Handicap Screenshot" />
+      <div class="status-text" id="hdpStatusText">ဂဏန်းများကို ဖတ်နေပါသည်...</div>
     </div>
 
-    <div class="preview-wrap" id="previewWrap">
-      <img id="previewImg" alt="Uploaded Screenshot" />
-      <div class="status-text" id="statusText">ဂဏန်းများကို ဖတ်နေပါသည်...</div>
-    </div>
-
-    <div class="section-title">၁။ ဘော်ဒီကြေး (Handicap) အချက်အလက်</div>
     <div class="grid">
       <div>
         <label>အိမ်ရှင် (Home) Decimal ကြေး</label>
@@ -119,7 +120,18 @@
       </div>
     </div>
 
-    <div class="section-title">၂။ ဂိုးပေါင်းကြေး (Total / Over-Under) အချက်အလက်</div>
+    <!-- ၂။ ဂိုးပေါင်းကြေး အပိုင်း -->
+    <div class="section-title">၂။ ဂိုးပေါင်းကြေး (Total / Over-Under) ပုံထည့်ရန်နှင့် အချက်အလက်</div>
+    <div class="dropzone ou-dz" id="ouDropzone" onclick="document.getElementById('ouFileInput').click()">
+      <input type="file" id="ouFileInput" accept="image/*" />
+      <div class="dz-title">📸 ဂိုးပေါင်းကြေး (Total / O-U) ပုံထည့်ရန် (နှိပ်ပါ / ဆွဲထည့်ပါ)</div>
+      <div class="dz-hint">1xBet Total ဇယားပုံ ထည့်ပါ</div>
+    </div>
+    <div class="preview-wrap" id="ouPreviewWrap">
+      <img id="ouPreviewImg" alt="Total Screenshot" />
+      <div class="status-text" id="ouStatusText">ဂဏန်းများကို ဖတ်နေပါသည်...</div>
+    </div>
+
     <div class="grid">
       <div class="full">
         <label>1xBet Total Line (ဂိုးပေါင်းလိုင်း)</label>
@@ -154,7 +166,7 @@
       <div class="detail" id="resultDetail"></div>
     </div>
 
-    <!-- ဂိုးပေါင်းကြေး ရလဒ် (အောက်မှာ ထပ်တိုးဖော်ပြချက်) -->
+    <!-- ဂိုးပေါင်းကြေး ရလဒ် -->
     <div class="ou-box" id="ouResultBox">
       <div class="badge badge-ou" id="ouBadge"></div>
       <div class="ou-title" id="ouTitle"></div>
@@ -164,28 +176,24 @@
   </div>
 
   <script>
-    const dropzone = document.getElementById('dropzone');
-    const fileInput = document.getElementById('fileInput');
+    function setupDropzone(dzId, inputId, targetType) {
+      const dz = document.getElementById(dzId);
+      const inp = document.getElementById(inputId);
 
-    fileInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
-    });
-    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-    dropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      dropzone.classList.remove('dragover');
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
-    });
-    window.addEventListener('paste', (e) => {
-      const items = e.clipboardData?.items || [];
-      for (const item of items) {
-        if (item.type.startsWith('image/')) {
-          handleImageFile(item.getAsFile());
-          break;
-        }
-      }
-    });
+      inp.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0], targetType);
+      });
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0], targetType);
+      });
+    }
+
+    setupDropzone('hdpDropzone', 'hdpFileInput', 'hdp');
+    setupDropzone('ouDropzone', 'ouFileInput', 'ou');
 
     function preprocessOddsImage(dataUrl) {
       return new Promise((resolve) => {
@@ -204,13 +212,18 @@
       });
     }
 
-    function handleImageFile(file) {
+    function handleImageFile(file, targetType) {
+      const isHdp = targetType === 'hdp';
+      const wrap = document.getElementById(isHdp ? 'hdpPreviewWrap' : 'ouPreviewWrap');
+      const imgEl = document.getElementById(isHdp ? 'hdpPreviewImg' : 'ouPreviewImg');
+      const statusEl = document.getElementById(isHdp ? 'hdpStatusText' : 'ouStatusText');
+
       const reader = new FileReader();
       reader.onload = async (ev) => {
         const src = ev.target.result;
-        document.getElementById('previewImg').src = src;
-        document.getElementById('previewWrap').style.display = 'block';
-        document.getElementById('statusText').innerText = 'ပုံထဲမှ ကြေးဂဏန်းများကို ဖတ်နေပါသည်...';
+        imgEl.src = src;
+        wrap.style.display = 'block';
+        statusEl.innerText = 'ပုံထဲမှ ကြေးဂဏန်းများကို ဖတ်နေပါသည်...';
 
         try {
           const processed = await preprocessOddsImage(src);
@@ -236,18 +249,21 @@
             }
           }
 
+          const firstField = isHdp ? 'homeOdds' : 'overOdds';
+          const secondField = isHdp ? 'awayOdds' : 'underOdds';
+
           if (bestPair) {
-            document.getElementById('overOdds').value = bestPair[0];
-            document.getElementById('underOdds').value = bestPair[1];
+            document.getElementById(firstField).value = bestPair[0];
+            document.getElementById(secondField).value = bestPair[1];
           } else if (oddsList.length >= 2) {
-            document.getElementById('overOdds').value = oddsList[0];
-            document.getElementById('underOdds').value = oddsList[1];
+            document.getElementById(firstField).value = oddsList[0];
+            document.getElementById(secondField).value = oddsList[1];
           }
 
-          document.getElementById('statusText').innerText = 'ဂဏန်းဖတ်ပြီး တွက်ချက်ထားပါပြီ။ လိုအပ်ပါက ဂဏန်းများကို ပြင်၍ တွက်နိုင်ပါသည်။';
+          statusEl.innerText = 'ဂဏန်းဖတ်ပြီး တွက်ချက်ထားပါပြီ။ လိုအပ်ပါက ဂဏန်းများကို ပြင်၍ တွက်နိုင်ပါသည်။';
           calculate();
         } catch (err) {
-          document.getElementById('statusText').innerText = 'ပုံဖတ်မရပါ။ အောက်က ဂဏန်းအကွက်များတွင် တိုက်ရိုက်ရိုက်ထည့်၍ တွက်ပါ။';
+          statusEl.innerText = 'ပုံဖတ်မရပါ။ အောက်က ဂဏန်းအကွက်များတွင် တိုက်ရိုက်ရိုက်ထည့်၍ တွက်ပါ။';
         }
       };
       reader.readAsDataURL(file);
@@ -279,7 +295,6 @@
     }
 
     function calculate() {
-      // 1. ဘော်ဒီကြေး (Handicap) - မပြင်ဘဲ ထားရှိချက်
       const hOdds = parseFloat(document.getElementById('homeOdds').value);
       const aOdds = parseFloat(document.getElementById('awayOdds').value);
       const hdp = parseFloat(document.getElementById('handicap').value);
@@ -322,7 +337,6 @@
         document.getElementById('resultBox').style.display = 'block';
       }
 
-      // 2. ဂိုးပေါင်းကြေး (Total / Over-Under) - ထပ်တိုးဖော်ပြချက်
       const tLine = parseFloat(document.getElementById('totalLine').value);
       const oOdds = parseFloat(document.getElementById('overOdds').value);
       const uOdds = parseFloat(document.getElementById('underOdds').value);
