@@ -26,12 +26,27 @@
       cursor: pointer;
       transition: 0.2s;
       margin-bottom: 14px;
+      outline: none;
     }
     .dropzone.ou-dz { border-color: #38bdf8; }
     .dropzone:hover, .dropzone.dragover { background: #172554; }
+    .dropzone.active-paste {
+      background: #172554;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75);
+      border-color: #facc15;
+    }
     .dropzone input { display: none; }
     .dz-title { font-size: 14px; font-weight: bold; color: #e0f2fe; margin-bottom: 4px; }
     .dz-hint { font-size: 12px; color: #94a3b8; }
+    .paste-tag {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(250, 204, 21, 0.15);
+      color: #fde047;
+    }
 
     .preview-wrap { display: none; margin-bottom: 14px; text-align: center; background: #0f172a; padding: 10px; border-radius: 10px; border: 1px solid #1e293b; }
     .preview-wrap img { max-width: 100%; max-height: 180px; border-radius: 8px; }
@@ -76,14 +91,15 @@
 <body>
   <div class="container">
     <h1>1xBet → iBet789 ဘော်ဒီကြေးနှင့် ဂိုးပေါင်းကြေး တွက်စက်</h1>
-    <div class="sub">ဘော်ဒီကြေး (Handicap) ပုံနဲ့ ဂိုးပေါင်းကြေး (Total) ပုံကို သီးသန့်စီ ထည့်သွင်းတွက်ချက်နိုင်ပါတယ်</div>
+    <div class="sub">ဘော်ဒီကြေး (Handicap) ပုံနဲ့ ဂိုးပေါင်းကြေး (Total) ပုံကို သီးသန့်စီ ရွေးချယ်/ဆွဲထည့်/Ctrl+V Paste လုပ်ပြီး တွက်ချက်နိုင်ပါတယ်</div>
 
     <!-- ၁။ ဘော်ဒီကြေး အပိုင်း -->
     <div class="section-title">၁။ ဘော်ဒီကြေး (Handicap) ပုံထည့်ရန်နှင့် အချက်အလက်</div>
-    <div class="dropzone" id="hdpDropzone" onclick="document.getElementById('hdpFileInput').click()">
+    <div class="dropzone active-paste" id="hdpDropzone" tabindex="0" onclick="selectPasteTarget('hdp', true)">
       <input type="file" id="hdpFileInput" accept="image/*" />
-      <div class="dz-title">📸 ဘော်ဒီကြေး (Handicap) ပုံထည့်ရန် (နှိပ်ပါ / ဆွဲထည့်ပါ)</div>
+      <div class="dz-title">📸 ဘော်ဒီကြေး (Handicap) ပုံထည့်ရန် (နှိပ်ပါ / ဆွဲထည့်ပါ / Ctrl+V Paste လုပ်ပါ)</div>
       <div class="dz-hint">1xBet Handicap ဇယားပုံ ထည့်ပါ</div>
+      <div class="paste-tag" id="hdpPasteTag">Ctrl+V Paste အတွက် ရွေးချယ်ထားသည်</div>
     </div>
     <div class="preview-wrap" id="hdpPreviewWrap">
       <img id="hdpPreviewImg" alt="Handicap Screenshot" />
@@ -122,10 +138,11 @@
 
     <!-- ၂။ ဂိုးပေါင်းကြေး အပိုင်း -->
     <div class="section-title">၂။ ဂိုးပေါင်းကြေး (Total / Over-Under) ပုံထည့်ရန်နှင့် အချက်အလက်</div>
-    <div class="dropzone ou-dz" id="ouDropzone" onclick="document.getElementById('ouFileInput').click()">
+    <div class="dropzone ou-dz" id="ouDropzone" tabindex="0" onclick="selectPasteTarget('ou', true)">
       <input type="file" id="ouFileInput" accept="image/*" />
-      <div class="dz-title">📸 ဂိုးပေါင်းကြေး (Total / O-U) ပုံထည့်ရန် (နှိပ်ပါ / ဆွဲထည့်ပါ)</div>
+      <div class="dz-title">📸 ဂိုးပေါင်းကြေး (Total / O-U) ပုံထည့်ရန် (နှိပ်ပါ / ဆွဲထည့်ပါ / Ctrl+V Paste လုပ်ပါ)</div>
       <div class="dz-hint">1xBet Total ဇယားပုံ ထည့်ပါ</div>
+      <div class="paste-tag" id="ouPasteTag" style="display:none;">Ctrl+V Paste အတွက် ရွေးချယ်ထားသည်</div>
     </div>
     <div class="preview-wrap" id="ouPreviewWrap">
       <img id="ouPreviewImg" alt="Total Screenshot" />
@@ -176,24 +193,68 @@
   </div>
 
   <script>
+    let activePasteTarget = 'hdp';
+
+    function selectPasteTarget(targetType, openPicker = false) {
+      activePasteTarget = targetType;
+      const hdpDz = document.getElementById('hdpDropzone');
+      const ouDz = document.getElementById('ouDropzone');
+      const hdpTag = document.getElementById('hdpPasteTag');
+      const ouTag = document.getElementById('ouPasteTag');
+
+      if (targetType === 'hdp') {
+        hdpDz.classList.add('active-paste');
+        ouDz.classList.remove('active-paste');
+        hdpTag.style.display = 'inline-block';
+        ouTag.style.display = 'none';
+        if (openPicker) document.getElementById('hdpFileInput').click();
+      } else {
+        ouDz.classList.add('active-paste');
+        hdpDz.classList.remove('active-paste');
+        ouTag.style.display = 'inline-block';
+        hdpTag.style.display = 'none';
+        if (openPicker) document.getElementById('ouFileInput').click();
+      }
+    }
+
     function setupDropzone(dzId, inputId, targetType) {
       const dz = document.getElementById(dzId);
       const inp = document.getElementById(inputId);
 
+      dz.addEventListener('focus', () => selectPasteTarget(targetType, false));
       inp.addEventListener('change', (e) => {
         if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0], targetType);
       });
-      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        selectPasteTarget(targetType, false);
+        dz.classList.add('dragover');
+      });
       dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
       dz.addEventListener('drop', (e) => {
         e.preventDefault();
         dz.classList.remove('dragover');
+        selectPasteTarget(targetType, false);
         if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0], targetType);
       });
     }
 
     setupDropzone('hdpDropzone', 'hdpFileInput', 'hdp');
     setupDropzone('ouDropzone', 'ouFileInput', 'ou');
+
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            e.preventDefault();
+            handleImageFile(file, activePasteTarget);
+          }
+          break;
+        }
+      }
+    });
 
     function preprocessOddsImage(dataUrl) {
       return new Promise((resolve) => {
@@ -213,6 +274,7 @@
     }
 
     function handleImageFile(file, targetType) {
+      selectPasteTarget(targetType, false);
       const isHdp = targetType === 'hdp';
       const wrap = document.getElementById(isHdp ? 'hdpPreviewWrap' : 'ouPreviewWrap');
       const imgEl = document.getElementById(isHdp ? 'hdpPreviewImg' : 'ouPreviewImg');
