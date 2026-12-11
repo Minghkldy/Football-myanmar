@@ -165,11 +165,11 @@
 
       <div>
         <label>Over / အထက် (ပို) Decimal ကြေး</label>
-        <input type="number" step="0.001" id="overOdds" value="1.97" oninput="calculate()" />
+        <input type="number" step="0.001" id="overOdds" value="1.836" oninput="calculate()" />
       </div>
       <div>
         <label>Under / အောက် (လျော့) Decimal ကြေး</label>
-        <input type="number" step="0.001" id="underOdds" value="1.97" oninput="calculate()" />
+        <input type="number" step="0.001" id="underOdds" value="2.125" oninput="calculate()" />
       </div>
     </div>
 
@@ -356,6 +356,36 @@
       return `${baseGoal}(${sign}${juice})`;
     }
 
+    // Total (Over/Under) ကို iBet789 စတိုင် ဂိုးပေါင်းလိုင်းနဲ့ ကြောတန်ဖိုး ပိုနီးစပ်အောင် တွက်ချက်မှု
+    function formatMyanmarTotalOdds(totalLine, favTotalOdds) {
+      const floorLine = Math.floor(totalLine);
+      const frac = Number((totalLine - floorLine).toFixed(2));
+
+      // Decimal odds around 1.95 - 1.97 corresponds to ~0 juice on the selected line
+      let juice = Math.round((favTotalOdds - 1.96) * 100);
+      let displayLine = totalLine;
+
+      if (frac === 0.5) {
+        // 2.5 line in 1xBet maps to 2.5 or 2.5-3 depending on juice strength
+        if (juice < -25) {
+          displayLine = `${floorLine}.5-${floorLine + 1}`;
+          juice = Math.max(-99, juice + 25);
+        } else {
+          displayLine = `${floorLine}.5`;
+        }
+      } else if (frac === 0.25) {
+        displayLine = `${floorLine}-${floorLine}.5`;
+      } else if (frac === 0.75) {
+        displayLine = `${floorLine}.5-${floorLine + 1}`;
+      }
+
+      if (juice > 99) juice = 99;
+      if (juice < -99) juice = -99;
+
+      const sign = juice >= 0 ? '+' : '';
+      return `${displayLine}(${sign}${juice})`;
+    }
+
     function calculate() {
       const hOdds = parseFloat(document.getElementById('homeOdds').value);
       const aOdds = parseFloat(document.getElementById('awayOdds').value);
@@ -408,7 +438,7 @@
         const favSideLabel = isOverFav ? 'Over / အထက် (ပို)' : 'Under / အောက် (လျော့)';
         const otherSideLabel = isOverFav ? 'Under / အောက်' : 'Over / အထက်';
         const favTotalOdds = isOverFav ? oOdds : uOdds;
-        const myanmarTotal = formatMyanmarGoalJuice(tLine, favTotalOdds);
+        const myanmarTotal = formatMyanmarTotalOdds(tLine, favTotalOdds);
 
         document.getElementById('ouBadge').innerText = `ဂိုးပေါင်းကြေး (Total / O-U): ${favSideLabel}`;
         document.getElementById('ouTitle').innerText = `${favSideLabel}  ${myanmarTotal}`;
