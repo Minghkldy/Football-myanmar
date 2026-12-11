@@ -109,11 +109,11 @@
     <div class="grid">
       <div>
         <label>အိမ်ရှင် (Home) Decimal ကြေး</label>
-        <input type="number" step="0.001" id="homeOdds" value="3.475" oninput="calculate()" />
+        <input type="number" step="0.001" id="homeOdds" value="2.526" oninput="calculate()" />
       </div>
       <div>
         <label>အဝေးကွင်း (Away) Decimal ကြေး</label>
-        <input type="number" step="0.001" id="awayOdds" value="1.374" oninput="calculate()" />
+        <input type="number" step="0.001" id="awayOdds" value="1.329" oninput="calculate()" />
       </div>
 
       <div class="full">
@@ -356,26 +356,18 @@
       return `${baseGoal}(${sign}${juice})`;
     }
 
+    // Total (Over/Under) ကို iBet789 စတိုင်နဲ့ ပိုနီးစပ်အောင် တွက်ချက်မှု
     function formatMyanmarTotalOdds(totalLine, favTotalOdds) {
       let baseGoal = Math.floor(totalLine);
       const frac = Number((totalLine - baseGoal).toFixed(2));
 
+      // Adjust juice around ~1.95 - 1.98 parity without double-subtracting half-goal offsets
       let juice = Math.round((favTotalOdds - 1.96) * 100);
 
       if (frac === 0.25) {
-        juice -= 25;
-      } else if (frac === 0.5) {
-        juice -= 50;
+        juice -= 15;
       } else if (frac === 0.75) {
-        juice -= 75;
-      }
-
-      if (juice > 100) {
-        baseGoal += 1;
-        juice -= 200;
-      } else if (juice < -100) {
-        baseGoal = Math.max(0, baseGoal - 1);
-        juice += 200;
+        juice += 15;
       }
 
       if (juice > 99) juice = 99;
